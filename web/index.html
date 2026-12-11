@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trace how SOP revisions affect field operations and review each release dependency.">
+  <meta name="theme-color" content="#111a29">
+  <title>SOP Impact Analyzer · AZNOR Labs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <a class="brand" href="/" aria-label="AZNOR Labs">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>AZNOR<span class="brand-sub"> LABS</span></span>
+      </a>
+      <div class="engine"><span></span><span id="engine">Connecting to Relate</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="kicker"><span aria-hidden="true"></span> Change management</p>
+        <h1 id="page-title">SOP Impact<br>Analyzer<span>.</span></h1>
+        <p>See what must change before a revised procedure reaches the field.</p>
+      </div>
+      <div class="hero-trace" id="hero-trace" aria-label="Example dependency"></div>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite">Opening the local graph…</p>
+    <div id="workspace" hidden>
+      <section class="toolbar" aria-label="Revision controls">
+        <div class="revision-picker">
+          <label for="revision">SOP revision</label>
+          <select id="revision"></select>
+        </div>
+        <div class="toolbar-actions">
+          <a class="change-link" href="#changes">View wording changes</a>
+          <button type="button" class="btn secondary" id="draft-button">+ New draft</button>
+          <button type="button" class="btn primary" id="export-button">↓ Export review CSV</button>
+        </div>
+      </section>
+      <section class="metrics" id="metrics" aria-label="Revision summary"></section>
+      <section class="work-grid" aria-label="Change analysis">
+        <section class="panel queue" aria-labelledby="queue-title">
+          <div class="panel-head">
+            <div><h2 id="queue-title">Impacted work</h2><p id="queue-caption"></p></div>
+            <label class="filter-label"><span class="sr-only">Filter by review status</span>
+              <select id="filter">
+                <option value="all">All items</option>
+                <option value="blocking">Blocking</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="advisory">Advisory</option>
+              </select>
+            </label>
+          </div>
+          <div id="impact-list" class="impact-list" aria-label="Impacted artifacts"></div>
+        </section>
+        <section id="detail" class="panel detail" aria-label="Evidence and review"></section>
+      </section>
+      <section class="panel revisions" id="changes" aria-label="Changed SOP wording"></section>
+    </div>
+  </main>
+  <footer class="shell footer"><span>AZNOR LABS</span><span>Northbank is a fictional workspace. Review decisions are saved locally.</span></footer>
+  <dialog id="draft-dialog" aria-labelledby="draft-title">
+    <form id="draft-form">
+      <div class="dialog-head"><h2 id="draft-title">Analyze a new draft</h2><button type="button" class="close" id="close-draft" aria-label="Close dialog">×</button></div>
+      <p>Select a mapped step and propose new wording.</p>
+      <label>Revision name<input name="title" required maxlength="80" placeholder="Example: Updated photo evidence"></label>
+      <label>SOP step<select name="step" required></select></label>
+      <div class="current-wording"><span>Current wording</span><p id="draft-baseline"></p></div>
+      <label>Proposed wording<textarea name="after" required maxlength="320" rows="3"></textarea></label>
+      <p id="draft-error" class="message" aria-live="polite"></p>
+      <button class="btn primary" type="submit">Analyze draft</button>
+    </form>
+  </dialog>
+</body>
+</html>

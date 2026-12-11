@@ -1,0 +1,333 @@
+{
+  "steps": [
+    {
+      "id": "photo",
+      "name": "Capture pump handover evidence",
+      "baseline": "Upload one overview photo."
+    },
+    {
+      "id": "id",
+      "name": "Record pump identifier",
+      "baseline": "Enter the site equipment alias."
+    },
+    {
+      "id": "safetycopy",
+      "name": "Attach safety briefing acknowledgement",
+      "baseline": "Record the briefing date."
+    },
+    {
+      "id": "kit",
+      "name": "Record loan tablet assignment",
+      "baseline": "Select the tablet model."
+    },
+    {
+      "id": "delivery",
+      "name": "Close the client handover",
+      "baseline": "Send the summary by email."
+    },
+    {
+      "id": "meter",
+      "name": "Record meter inspection evidence",
+      "baseline": "Store one wide photo."
+    },
+    {
+      "id": "archive",
+      "name": "Record material receipt",
+      "baseline": "Attach the packing slip."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "form",
+      "name": "Pump inspection checklist",
+      "kind": "Checklist",
+      "owner": "Maintenance Lead",
+      "required": true,
+      "action": "Revise the evidence and equipment ID fields, then test the offline form."
+    },
+    {
+      "id": "training",
+      "name": "Pump handover training",
+      "kind": "Training",
+      "owner": "Training Lead",
+      "required": true,
+      "action": "Update the example and run a walkthrough with the crew lead."
+    },
+    {
+      "id": "report",
+      "name": "Client handover report",
+      "kind": "Report",
+      "owner": "QA Coordinator",
+      "required": true,
+      "action": "Update the evidence section and check a sample PDF against the new form."
+    },
+    {
+      "id": "asset",
+      "name": "Pump asset register",
+      "kind": "Equipment",
+      "owner": "Asset Coordinator",
+      "required": false,
+      "action": "Confirm both equipment identifiers resolve to the same asset."
+    },
+    {
+      "id": "qa",
+      "name": "Closeout quality queue",
+      "kind": "Workflow",
+      "owner": "QA Coordinator",
+      "required": false,
+      "action": "Verify the revised client report enters the correct queue."
+    },
+    {
+      "id": "crew",
+      "name": "New-start induction pack",
+      "kind": "Training",
+      "owner": "Training Lead",
+      "required": false,
+      "action": "Replace the old training example in the induction pack."
+    },
+    {
+      "id": "brief",
+      "name": "Site briefing record",
+      "kind": "Safety record",
+      "owner": "Safety Coordinator",
+      "required": true,
+      "action": "Check the acknowledgement field with the safety record owner."
+    },
+    {
+      "id": "audit",
+      "name": "Briefing evidence index",
+      "kind": "Report",
+      "owner": "Safety Coordinator",
+      "required": true,
+      "action": "Verify the index can locate the updated acknowledgement record."
+    },
+    {
+      "id": "inventory",
+      "name": "Loan tablet inventory",
+      "kind": "Equipment",
+      "owner": "Stores Lead",
+      "required": true,
+      "action": "Update the checkout fields and verify serial numbers on sample devices."
+    },
+    {
+      "id": "replacement",
+      "name": "Tablet replacement schedule",
+      "kind": "Maintenance",
+      "owner": "Asset Coordinator",
+      "required": false,
+      "action": "Check the schedule can resolve a device by serial number."
+    },
+    {
+      "id": "tabletpack",
+      "name": "Tablet onboarding guide",
+      "kind": "Training",
+      "owner": "Field Support",
+      "required": true,
+      "action": "Refresh the setup example so the serial number is easy to find."
+    },
+    {
+      "id": "closeform",
+      "name": "Client closeout checklist",
+      "kind": "Checklist",
+      "owner": "Site Supervisor",
+      "required": true,
+      "action": "Add portal receipt evidence to the closeout checklist."
+    },
+    {
+      "id": "portal",
+      "name": "Client handover register",
+      "kind": "Report",
+      "owner": "QA Coordinator",
+      "required": true,
+      "action": "Add the portal reference to the register and check a sample export."
+    },
+    {
+      "id": "meterform",
+      "name": "Meter inspection form",
+      "kind": "Checklist",
+      "owner": "Maintenance Lead",
+      "required": true,
+      "action": "Add an evidence field and replay a sample inspection."
+    },
+    {
+      "id": "meterplan",
+      "name": "Meter service schedule",
+      "kind": "Maintenance",
+      "owner": "Asset Coordinator",
+      "required": false,
+      "action": "Confirm that the inspection evidence is visible from the asset record."
+    },
+    {
+      "id": "materials",
+      "name": "Materials receiving log",
+      "kind": "Report",
+      "owner": "Stores Lead",
+      "required": true,
+      "action": "Update the attachment instructions for goods received."
+    },
+    {
+      "id": "fieldguide",
+      "name": "Field support quick guide",
+      "kind": "Training",
+      "owner": "Field Support",
+      "required": false,
+      "action": "Check that the quick guide points to the current evidence form."
+    }
+  ],
+  "links": [
+    {
+      "from": "photo",
+      "to": "form",
+      "type": "CHECKED_BY",
+      "why": "The checklist collects the photos required by this SOP step."
+    },
+    {
+      "from": "photo",
+      "to": "training",
+      "type": "TAUGHT_IN",
+      "why": "The training walkthrough uses this step as its photo example."
+    },
+    {
+      "from": "photo",
+      "to": "fieldguide",
+      "type": "TAUGHT_IN",
+      "why": "The quick guide links to the example for submitting handover evidence."
+    },
+    {
+      "from": "id",
+      "to": "form",
+      "type": "CHECKED_BY",
+      "why": "The checklist captures the identifier named in the step."
+    },
+    {
+      "from": "id",
+      "to": "asset",
+      "type": "TRACKED_IN",
+      "why": "The register uses the identifier to match each evidence packet to a pump."
+    },
+    {
+      "from": "form",
+      "to": "report",
+      "type": "FEEDS",
+      "why": "The report's evidence summary is populated from the checklist."
+    },
+    {
+      "from": "training",
+      "to": "crew",
+      "type": "FEEDS",
+      "why": "The induction pack embeds the handover training module."
+    },
+    {
+      "from": "report",
+      "to": "qa",
+      "type": "FEEDS",
+      "why": "The QA queue checks whether the PDF contains the expected evidence."
+    },
+    {
+      "from": "asset",
+      "to": "report",
+      "type": "FEEDS",
+      "why": "The asset register supplies equipment labels to the report."
+    },
+    {
+      "from": "safetycopy",
+      "to": "brief",
+      "type": "RECORDED_IN",
+      "why": "The briefing record captures the acknowledgement required by the step."
+    },
+    {
+      "from": "brief",
+      "to": "audit",
+      "type": "FEEDS",
+      "why": "The evidence index points auditors to the completed briefing record."
+    },
+    {
+      "from": "kit",
+      "to": "inventory",
+      "type": "TRACKED_IN",
+      "why": "The checkout step writes the selected device to the inventory."
+    },
+    {
+      "from": "kit",
+      "to": "tabletpack",
+      "type": "TAUGHT_IN",
+      "why": "The guide shows workers which value to enter at checkout."
+    },
+    {
+      "from": "inventory",
+      "to": "replacement",
+      "type": "FEEDS",
+      "why": "The replacement schedule uses inventory records to identify devices."
+    },
+    {
+      "from": "tabletpack",
+      "to": "crew",
+      "type": "FEEDS",
+      "why": "The induction pack embeds the tablet onboarding guide."
+    },
+    {
+      "from": "delivery",
+      "to": "closeform",
+      "type": "CHECKED_BY",
+      "why": "The checklist requires evidence that the client handover was sent."
+    },
+    {
+      "from": "closeform",
+      "to": "portal",
+      "type": "FEEDS",
+      "why": "The register takes its handover reference from the completed checklist."
+    },
+    {
+      "from": "meter",
+      "to": "meterform",
+      "type": "CHECKED_BY",
+      "why": "The inspection form collects evidence configured for the meter step."
+    },
+    {
+      "from": "meterform",
+      "to": "meterplan",
+      "type": "FEEDS",
+      "why": "The service schedule links to completed inspections for each meter."
+    },
+    {
+      "from": "archive",
+      "to": "materials",
+      "type": "RECORDED_IN",
+      "why": "The receiving log stores the attachment named by the step."
+    }
+  ],
+  "revisions": [
+    {
+      "id": "pump-handover",
+      "title": "Pump handover",
+      "site": "Northbank Water Services",
+      "base": "v2.3",
+      "version": "v2.4",
+      "edits": {
+        "photo": "Upload an overview photo and a close-up of the asset tag.",
+        "id": "Enter the site equipment alias and the asset register ID."
+      }
+    },
+    {
+      "id": "tablet-checkout",
+      "title": "Loan tablet checkout",
+      "site": "Northbank Water Services",
+      "base": "v1.1",
+      "version": "v1.2",
+      "edits": {
+        "kit": "Record the tablet model and serial number before assigning it."
+      }
+    },
+    {
+      "id": "client-closeout",
+      "title": "Client closeout",
+      "site": "Northbank Water Services",
+      "base": "v3.0",
+      "version": "v3.1",
+      "edits": {
+        "delivery": "Upload the summary to the client portal and record its receipt ID.",
+        "safetycopy": "Record the briefing date and link the acknowledgement record."
+      }
+    }
+  ]
+}
